@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gideon O. Ojo — Senior Java Backend Engineer</title>
+<meta name="description" content="Senior Java Backend Engineer in Lagos. Payment gateways, core banking integrations, enterprise platforms." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fragment+Mono&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ================================================================
+   DESIGN 02 — “THE RECEIPT”
+   A POS terminal print-out. He runs fleets of these machines over
+   ISO 8583, so the portfolio prints like one: a narrow thermal
+   strip, dashed tear-lines, condensed caps, one stamp-red accent.
+   ================================================================ */
+:root{
+  --floor:#EBEAE6;         /* the counter the receipt lies on */
+  --thermal:#FCFCFA;       /* receipt paper */
+  --ink:#1B1B1B;
+  --faded:#6B6B66;
+  --stamp:#C42B1C;         /* APPROVED stamp red — the only accent */
+  --dash:#C9C8C2;
+  --cond:"Barlow Condensed",sans-serif;
+  --mono:"Fragment Mono",monospace;
+  --sans:"Barlow",sans-serif;
+  --strip:720px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--floor);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--thermal)}
+a{color:var(--stamp);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* the strip */
+.strip{max-width:var(--strip);margin:40px auto 56px;background:var(--thermal);box-shadow:0 1px 0 rgba(0,0,0,.08),0 12px 34px rgba(0,0,0,.09)}
+.pad{padding:0 clamp(22px,5vw,52px)}
+/* perforated tear edges, top and bottom */
+.tear{height:12px;background:
+  radial-gradient(circle at 8px 0, transparent 6px, var(--thermal) 6.5px);
+  background-size:16px 12px;background-repeat:repeat-x}
+.tear.bottom{transform:scaleY(-1)}
+.dashed{border:none;border-top:1.5px dashed var(--dash);margin:34px 0}
+
+/* header block: printed merchant header */
+.head{padding-top:34px;text-align:center}
+.head .store{font-family:var(--cond);font-weight:700;font-size:clamp(34px,6.4vw,52px);letter-spacing:.04em;text-transform:uppercase;line-height:1.02}
+.head .line{font-family:var(--mono);font-size:12.5px;color:var(--faded);margin-top:8px}
+.head .line b{color:var(--ink);font-weight:400}
+.stamp{display:inline-block;margin-top:18px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--stamp);border:2.5px solid var(--stamp);padding:5px 16px 4px 19px;transform:rotate(-2deg)}
+
+/* toc printed as options */
+.toc{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin-top:26px}
+.toc a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--faded);text-transform:uppercase}
+.toc a:hover{color:var(--ink);text-decoration:none}
+
+.lede{max-width:56ch;margin:0 auto;text-align:center;color:var(--faded);font-size:16px}
+.lede strong{color:var(--ink);font-weight:600}
+
+/* itemised totals — signature element */
+.items{font-family:var(--mono);font-size:13.5px}
+.items .row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;align-items:baseline}
+.items .row .l{color:var(--faded)}
+.items .row .r{white-space:nowrap;font-weight:400}
+.items .total{border-top:1.5px dashed var(--dash);margin-top:8px;padding-top:12px}
+.items .total .l,.items .total .r{color:var(--ink);font-weight:400}
+.items .total .r{color:var(--stamp)}
+
+.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;font-family:var(--cond);font-weight:600;font-size:16px;letter-spacing:.12em;text-transform:uppercase;padding:11px 26px;background:var(--ink);color:var(--thermal)}
+.btn:hover{background:#000;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* section headings printed as dividers */
+h2.printed{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.3em;text-transform:uppercase;text-align:center;margin-bottom:6px}
+h2.printed::before,h2.printed::after{content:" * * * ";font-family:var(--mono);font-size:12px;color:var(--faded);letter-spacing:.1em}
+.sub-note{text-align:center;color:var(--faded);font-size:14.5px;max-width:52ch;margin:0 auto 30px}
+
+/* domains */
+.dom{padding:16px 0;border-bottom:1px dashed var(--dash)}
+.dom:last-child{border-bottom:none}
+.dom .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dom h3{font-family:var(--cond);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase}
+.dom .qty{font-family:var(--mono);font-size:11.5px;color:var(--stamp);letter-spacing:.1em;text-transform:uppercase}
+.dom p{color:var(--faded);font-size:14.5px;margin-top:5px}
+
+/* case studies — line items with P/A/O */
+.case{margin-bottom:34px}
+.case:last-child{margin-bottom:0}
+.case-t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.case-t h3{font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.03em;text-transform:uppercase}
+.case-t .ctx{font-family:var(--mono);font-size:11.5px;color:var(--faded)}
+.pao{margin-top:12px}
+.pao h4{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stamp);margin:14px 0 4px}
+.pao p{color:var(--faded);font-size:14.5px}
+.pao p strong{color:var(--ink);font-weight:600}
+.tags{font-family:var(--mono);font-size:12px;color:var(--faded);margin-top:12px}
+
+/* projects */
+.proj{padding:14px 0;border-bottom:1px dashed var(--dash)}
+.proj:last-child{border-bottom:none}
+.proj .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.proj h3{font-family:var(--cond);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.proj .m{font-family:var(--mono);font-size:11px;color:var(--stamp);letter-spacing:.08em;text-transform:uppercase}
+.proj p{color:var(--faded);font-size:14.5px;margin-top:4px}
+
+/* experience */
+.xp{padding:20px 0;border-bottom:1px dashed var(--dash)}
+.xp:last-child{border-bottom:none}
+.xp .when{font-family:var(--mono);font-size:12px;color:var(--faded)}
+.xp h3{font-family:var(--cond);font-weight:700;font-size:20px;letter-spacing:.03em;text-transform:uppercase;margin-top:2px}
+.xp .org{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--stamp)}
+.xp ul{list-style:none}
+.xp li{color:var(--faded);font-size:14.5px;padding-left:16px;position:relative;margin-bottom:5px}
+.xp li::before{content:">";position:absolute;left:0;font-family:var(--mono);font-size:12px;color:var(--dash)}
+
+/* stack + contact */
+.stack{font-family:var(--mono);font-size:13px;color:var(--faded);text-align:center;line-height:2}
+.contact{font-family:var(--mono);font-size:13.5px}
+.contact .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--dash);align-items:baseline;flex-wrap:wrap}
+.contact .row:last-child{border-bottom:none}
+.contact .l{color:var(--faded);letter-spacing:.1em;text-transform:uppercase;font-size:11.5px}
+.contact a{color:var(--ink);border-bottom:1px solid var(--dash)}
+.contact a:hover{color:var(--stamp);border-color:var(--stamp);text-decoration:none}
+
+/* barcode footer */
+.barcode{margin:36px auto 8px;height:52px;max-width:340px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 17px)}
+.foot{text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--faded);padding-bottom:38px}
+.foot .thanks{font-family:var(--cond);font-weight:600;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+
+@media (max-width:520px){ .dashed{margin:26px 0} }
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="tear" aria-hidden="true"></div>
+  <div class="pad">
+
+    <header class="head">
+      <div class="store">Gideon O. Ojo</div>
+      <div class="line">SENIOR JAVA BACKEND ENGINEER</div>
+      <div class="line">TERMINAL: <b>LAGOS-NG-001</b> &nbsp;·&nbsp; TZ: <b>UTC+01:00</b> &nbsp;·&nbsp; MODE: <b>REMOTE-READY</b></div>
+      
+      <nav class="toc" aria-label="Main">
+        <a href="#expertise">Domains</a><a href="#work">Case studies</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <hr class="dashed" />
+
+    <p class="lede">Eight-plus years across <strong>Prophius, Zenith Bank and FCMB</strong> — event-driven payment gateways, core banking integrations, and multi-tenant enterprise platforms. Reliable under load, measured by outcomes.</p>
+
+    <hr class="dashed" />
+
+    <div class="items" aria-label="Measured outcomes">
+      <div class="row"><span class="l">DAILY POS TXNS (ISO 8583)</span><span class="r">10,000+</span></div>
+      <div class="row"><span class="l">USERS VIA BANKING APIS</span><span class="r">MILLIONS</span></div>
+      <div class="row"><span class="l">DEPLOY TIME (JENKINS+DOCKER)</span><span class="r">-80%</span></div>
+      <div class="row"><span class="l">ISSUE RESOLUTION (OBSERVABILITY)</span><span class="r">-40%</span></div>
+      <div class="row total"><span class="l">STATUS</span><span class="r">APPROVED</span></div>
+    </div>
+
+    <hr class="dashed" />
+    <div class="cta">
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn alt" href="#work">Case studies</a>
+    </div>
+
+    <hr class="dashed" id="expertise" />
+    <h2 class="printed">Where I operate</h2>
+    <div class="dom">
+      <div class="t"><h3>Banking systems</h3><span class="qty">Expert</span></div>
+      <p>Flexcube API implementation for corporate internet banking (Transfer, Payment, Invoice Discounting), CIB microservices re-architecture, NGX-integrated public offer platforms, and bills-payment APIs serving millions of mobile banking users.</p>
+    </div>
+    <div class="dom">
+      <div class="t"><h3>Fintech &amp; payments</h3><span class="qty">Expert</span></div>
+      <p>Event-driven payment gateways on Kafka; integrations with OPay, PalmPay, Interswitch, CoralPay, Cybersource, NIBSS, UPSL and Mastercard; POS fleets on ISO 8583; scheduled collections, payouts and settlement flows.</p>
+    </div>
+    <div class="dom">
+      <div class="t"><h3>Enterprise ERP &amp; CRM</h3><span class="qty">Advanced</span></div>
+      <p>Multi-tenant SaaS architecture: currently building Power360, an ERP for Nigerian electricity distribution companies. Previously Notch CXP and a full monolith-to-microservices CRM migration.</p>
+    </div>
+    <div class="dom">
+      <div class="t"><h3>AI utilization</h3><span class="qty">Advanced</span></div>
+      <p>Production LLM systems, not demos: confidence-gated complaint auto-triage, real-time sentiment pipelines, and retrieval-augmented chatbots with Spring AI + PGVector. Fluent in Claude APIs, MCP and agentic design patterns.</p>
+    </div>
+
+    <hr class="dashed" id="work" />
+    <h2 class="printed">Case studies</h2>
+    <p class="sub-note">Three systems, printed the way engineering decisions actually happen: problem, approach, outcome.</p>
+
+    <article class="case">
+      <div class="case-t"><h3>PAYGATE — Payment Gateway</h3><span class="ctx">PROPHIUS · 2025–PRESENT</span></div>
+      <div class="pao">
+        <h4>Problem</h4><p>Merchants needed scheduled payments, payouts and settlements across multiple providers — with strict reliability guarantees and no double-charging, on infrastructure that had slow, manual deployments.</p>
+        <h4>Approach</h4><p>Designed an event-driven core on <strong>Apache Kafka</strong> for real-time transaction streaming. Scheduled collections run on Quartz with pessimistic locking and exponential backoff; rate limiting is dual-mode (Bucket4j admin, Redis Lua sliding window for webhooks). Integrated OPay and PalmPay with signed, idempotent webhook handling.</p>
+        <h4>Outcome</h4><p>POS fleet handling <strong>10,000+ daily transactions</strong> over ISO 8583. Full-fleet deployments in <strong>under 10 minutes (80% faster)</strong> via Jenkins + Docker, and <strong>40% faster issue resolution</strong> with Prometheus, Grafana and Kibana.</p>
+      </div>
+      <div class="tags">JAVA 21 · KAFKA · QUARTZ · REDIS · ISO 8583 · PROMETHEUS</div>
+    </article>
+
+    <article class="case">
+      <div class="case-t"><h3>Power360 — SaaS ERP for Utilities</h3><span class="ctx">INDEPENDENT · IN PROGRESS</span></div>
+      <div class="pao">
+        <h4>Problem</h4><p>Nigerian DisCos run customer care on disconnected tools: complaints arrive in English and Pidgin, field assets live on a grid that doesn’t map to admin geography, and there’s no early warning before outages become public crises.</p>
+        <h4>Approach</h4><p>Six Spring Boot microservices behind a reactive gateway. A dual location hierarchy on <strong>PostGIS</strong> bridges admin geography (36 states, 774 LGAs) with grid topology. Complaints flow through an <strong>LLM auto-triage pipeline</strong> with confidence-gated routing; Elasticsearch is Pidgin-aware, and a sentiment pipeline powers outage early warning.</p>
+        <h4>Outcome</h4><p>A production-grade platform demonstrating end-to-end ownership: domain modeling, event architecture, geospatial engineering and applied AI in one system — built for every DisCo in the country, not one.</p>
+      </div>
+      <div class="tags">SPRING BOOT 3.4 · KAFKA · POSTGIS · ELASTICSEARCH · REDIS · MISTRAL · KEYCLOAK · AKS</div>
+    </article>
+
+    <article class="case">
+      <div class="case-t"><h3>Zenith Bank CIB Platform</h3><span class="ctx">ZENITH BANK · 2023–2025</span></div>
+      <div class="pao">
+        <h4>Problem</h4><p>The Corporate Internet Banking department needed Flexcube-backed transfer, payment and invoice-discounting capabilities, plus a public offer platform — on an architecture that was hard to evolve safely.</p>
+        <h4>Approach</h4><p>Implemented the Flexcube API layer for the three core CIB modules and led the department’s <strong>microservices re-architecture</strong> along business capability lines. Built the Public Offer &amp; Rights Issue platform integrated with <strong>NGX</strong>.</p>
+        <h4>Outcome</h4><p>Corporate clients transact on a maintainable, independently deployable service architecture; the bank ran its public offer digitally through the NGX-integrated platform.</p>
+      </div>
+      <div class="tags">FLEXCUBE · MICROSERVICES · NGX · SPRING BOOT</div>
+    </article>
+
+    <hr class="dashed" id="projects" />
+    <h2 class="printed">Other projects</h2>
+    <div class="proj"><div class="t"><h3>FCMB Mobile Banking APIs</h3><span class="m">Consumer banking</span></div><p>Bills payment and airtime services powering a mobile app used by millions of Nigerians. CoralPay, Interswitch, VTPass and CIMG integrations.</p></div>
+    <div class="proj"><div class="t"><h3>EventHub</h3><span class="m">Event ticketing</span></div><p>Microservices ticketing with geospatial venue search, Elasticsearch discovery and Kafka-driven order flows.</p></div>
+    <div class="proj"><div class="t"><h3>Notch CXP</h3><span class="m">Customer experience</span></div><p>Multi-tenant customer experience platform with tenant-isolated data and configurable workflows.</p></div>
+    <div class="proj"><div class="t"><h3>Lagos State Tourism Portal</h3><span class="m">Public sector</span></div><p>Backend APIs for the official Lagos State tourism portal, built on Spring Boot.</p></div>
+
+    <hr class="dashed" id="experience" />
+    <h2 class="printed">Experience</h2>
+    <div class="xp">
+      <div class="when">MAR 2025 — PRESENT</div>
+      <h3>Senior Software Engineer</h3><div class="org">Prophius, Lagos</div>
+      <ul>
+        <li>Architected PAYGATE, an event-driven payment gateway for scheduled payments, payouts and settlements on Apache Kafka.</li>
+        <li>Integrated OPay, PalmPay, Cybersource, NIBSS, UPSL and Mastercard, expanding merchant payment options.</li>
+        <li>Cut issue resolution time by 40% with Prometheus, Grafana and Kibana observability.</li>
+        <li>Automated CI/CD with Jenkins and Docker — all microservices deploy in under 10 minutes.</li>
+        <li>Managed POS implementations handling 10,000+ daily transactions over ISO 8583.</li>
+      </ul>
+    </div>
+    <div class="xp">
+      <div class="when">MAR 2023 — MAR 2025</div>
+      <h3>Java Software Engineer (Contract)</h3><div class="org">Zenith Bank PLC, Lagos</div>
+      <ul>
+        <li>Implemented Flexcube APIs for Corporate Internet Banking: Transfer, Payment, Invoice Discounting.</li>
+        <li>Led the CIB microservices re-architecture initiative.</li>
+        <li>Built the Public Offer &amp; Rights Issue platform integrated with NGX.</li>
+      </ul>
+    </div>
+    <div class="xp">
+      <div class="when">MAR 2022 — MAR 2023</div>
+      <h3>Java Software Engineer</h3><div class="org">FCMB PLC, Lagos</div>
+      <ul>
+        <li>Developed bills payment and airtime APIs for a mobile app serving millions of users.</li>
+        <li>Integrated CoralPay, Interswitch, VTPass and CIMG.</li>
+        <li>Coordinated Agile/Scrum ceremonies and conducted code reviews.</li>
+      </ul>
+    </div>
+    <div class="xp">
+      <div class="when">AUG 2018 — MAR 2022</div>
+      <h3>Software Engineer (Junior → Associate)</h3><div class="org">ATB Techsoft Solutions, Lagos</div>
+      <ul>
+        <li>Led a monolith-to-microservices migration for enterprise CRM solutions.</li>
+        <li>Achieved 98% code coverage with Mockito and JUnit.</li>
+        <li>Built Lagos State Tourism Portal APIs and an OTP microservice for Haggai Mortgage Bank.</li>
+        <li>Mentored junior developers in backend best practices.</li>
+      </ul>
+    </div>
+
+    <hr class="dashed" />
+    <h2 class="printed">Core stack</h2>
+    <p class="stack">JAVA 21 · SPRING BOOT · SPRING CLOUD GATEWAY · APACHE KAFKA · RABBITMQ · POSTGRESQL · POSTGIS · REDIS · ELASTICSEARCH · MONGODB · ORACLE DB · DOCKER · KUBERNETES (AKS) · JENKINS CI/CD · PROMETHEUS · GRAFANA · ELK · KEYCLOAK · ISO 8583 · SPRING AI · MCP</p>
+
+    <hr class="dashed" id="contact" />
+    <h2 class="printed">Let’s talk</h2>
+    <p class="sub-note">Open to senior backend roles and consulting engagements — payments, banking, and enterprise platforms. Two years of remote delivery; responsive across UTC-aligned hours.</p>
+    <div class="contact">
+      <div class="row"><span class="l">Email</span><a href="mailto:ojogiddytech@gmail.com">ojogiddytech@gmail.com</a></div>
+      <div class="row"><span class="l">LinkedIn</span><a href="https://linkedin.com/in/ojo-gideon">linkedin.com/in/ojo-gideon</a></div>
+      <div class="row"><span class="l">Phone</span><a href="tel:+2348061749532">+234 806 174 9532</a></div>
+      <div class="row"><span class="l">Location</span><span>Lagos, Nigeria (UTC+01:00)</span></div>
+    </div>
+
+    <div class="barcode" aria-hidden="true"></div>
+    <div class="foot">
+      <div class="thanks">Thank you for reading</div>
+      © <span id="y"></span> GIDEON OLUWATIMILEHIN OJO · PLEASE RETAIN FOR YOUR RECORDS
+    </div>
+  </div>
+  <div class="tear bottom" aria-hidden="true"></div>
+</div>
+
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+</body>
+</html>
