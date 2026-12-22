@@ -178,7 +178,7 @@ h2.printed::before,h2.printed::after{content:" * * * ";font-family:var(--mono);f
     </div>
     <div class="dom">
       <div class="t"><h3>Fintech &amp; payments</h3><span class="qty">Expert</span></div>
-      <p>Event-driven payment gateways on Kafka; integrations with OPay, PalmPay, Interswitch, CoralPay, Cybersource, NIBSS, UPSL and Mastercard; POS fleets on ISO 8583; scheduled collections, payouts and settlement flows.</p>
+      <p>Event-driven payment gateways on Kafka; integrations with OPay, PalmPay, Interswitch, CoralPay, Cybersource, NIBSS, UPSL and Mastercard; POS and mPOS fleets on ISO 8583 with device management and CloudHSM key management; scheduled collections, payouts and settlement flows.</p>
     </div>
     <div class="dom">
       <div class="t"><h3>Enterprise ERP &amp; CRM</h3><span class="qty">Advanced</span></div>
@@ -197,10 +197,10 @@ h2.printed::before,h2.printed::after{content:" * * * ";font-family:var(--mono);f
       <div class="case-t"><h3>PAYGATE — Payment Gateway</h3><span class="ctx">PROPHIUS · 2025–PRESENT</span></div>
       <div class="pao">
         <h4>Problem</h4><p>Merchants needed scheduled payments, payouts and settlements across multiple providers — with strict reliability guarantees and no double-charging, on infrastructure that had slow, manual deployments.</p>
-        <h4>Approach</h4><p>Designed an event-driven core on <strong>Apache Kafka</strong> for real-time transaction streaming. Scheduled collections run on Quartz with pessimistic locking and exponential backoff; rate limiting is dual-mode (Bucket4j admin, Redis Lua sliding window for webhooks). Integrated OPay and PalmPay with signed, idempotent webhook handling.</p>
+        <h4>Approach</h4><p>Designed an event-driven core on <strong>Apache Kafka</strong> for real-time transaction streaming. Scheduled collections run on Quartz with pessimistic locking and exponential backoff; rate limiting is dual-mode (Bucket4j admin, Redis Lua sliding window for webhooks). Integrated OPay and PalmPay with signed, idempotent webhook handling. Settlement pays out to merchant, bank and platform accounts; POS and mPOS devices get <strong>automatic MID/TID assignment</strong> with per-device routing, and device keys are generated and managed through <strong>CloudHSM</strong> with device attestation.</p>
         <h4>Outcome</h4><p>POS fleet handling <strong>10,000+ daily transactions</strong> over ISO 8583. Full-fleet deployments in <strong>under 10 minutes (80% faster)</strong> via Jenkins + Docker, and <strong>40% faster issue resolution</strong> with Prometheus, Grafana and Kibana.</p>
       </div>
-      <div class="tags">JAVA 21 · KAFKA · QUARTZ · REDIS · ISO 8583 · PROMETHEUS</div>
+      <div class="tags">JAVA 21 · KAFKA · QUARTZ · REDIS · ISO 8583 · CLOUDHSM · PROMETHEUS</div>
     </article>
 
     <article class="case">
@@ -240,7 +240,10 @@ h2.printed::before,h2.printed::after{content:" * * * ";font-family:var(--mono);f
         <li>Integrated OPay, PalmPay, Cybersource, NIBSS, UPSL and Mastercard, expanding merchant payment options.</li>
         <li>Cut issue resolution time by 40% with Prometheus, Grafana and Kibana observability.</li>
         <li>Automated CI/CD with Jenkins and Docker — all microservices deploy in under 10 minutes.</li>
-        <li>Managed POS implementations handling 10,000+ daily transactions over ISO 8583.</li>
+        <li>Built POS and mPOS device management with automatic MID/TID assignment and per-device transaction routing, supporting 10,000+ daily transactions over ISO 8583.</li>
+        <li>Built settlement and payout flows to merchant, bank and platform settlement accounts.</li>
+        <li>Strengthened device key generation and management with CloudHSM and device attestation.</li>
+        <li>Built payment channel configuration for e-commerce web checkout, and a notification preferences module (in-app, email, SMS, push).</li>
       </ul>
     </div>
     <div class="xp">
@@ -274,7 +277,7 @@ h2.printed::before,h2.printed::after{content:" * * * ";font-family:var(--mono);f
 
     <hr class="dashed" />
     <h2 class="printed">Core stack</h2>
-    <p class="stack">JAVA 21 · SPRING BOOT · SPRING CLOUD GATEWAY · APACHE KAFKA · RABBITMQ · POSTGRESQL · POSTGIS · REDIS · ELASTICSEARCH · MONGODB · ORACLE DB · DOCKER · KUBERNETES (AKS) · JENKINS CI/CD · PROMETHEUS · GRAFANA · ELK · KEYCLOAK · ISO 8583 · SPRING AI · MCP</p>
+    <p class="stack">JAVA 21 · SPRING BOOT · SPRING CLOUD GATEWAY · APACHE KAFKA · RABBITMQ · POSTGRESQL · POSTGIS · REDIS · ELASTICSEARCH · MONGODB · ORACLE DB · DOCKER · KUBERNETES (AKS) · JENKINS CI/CD · PROMETHEUS · GRAFANA · ELK · KEYCLOAK · ISO 8583 · CLOUDHSM · SPRING AI · MCP</p>
 
     <hr class="dashed" id="contact" />
     <h2 class="printed">Let’s talk</h2>
